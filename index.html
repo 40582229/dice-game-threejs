@@ -4,10 +4,14 @@
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <title>Dice Game</title>
-    <script type="module" crossorigin src="/dice-game-threejs/assets/index-YtbngZcx.js"></script>
-    <link rel="stylesheet" crossorigin href="/dice-game-threejs/assets/index-POip5XaC.css">
+    <script type="module" crossorigin src="/dice-game-threejs/assets/index-EY3uhwMb.js"></script>
+    <link rel="stylesheet" crossorigin href="/dice-game-threejs/assets/index-Ir9F8yN_.css">
   </head>
   <body>
+  <div class="loading-screen">
+    <div class="loading-title">Rolling in…</div>
+    <div class="loading-progress">0%</div>
+  </div>
 
   <div id="resultModal" class="result-modal">
     <div class="result-content">
@@ -19,6 +23,7 @@
 
     <div class="game-container">
       <div class="top-bar">
+        <div class="game-title">Dice Game</div>
         <div class="balance-container">
           <div id="balance" class="balance">Balance: 10.00</div>
         </div>
@@ -34,6 +39,8 @@
           class="bet-amount"
           type="number"
           value="1"
+          min="1"
+          step="1"
         />
         <button class="bet-btn plus">+</button>
       </div>
@@ -46,8 +53,8 @@
             </div>
           </button>
           <div class="pairInfo">
-            <div class="multiplierLabel">x9.00</div>
-            <div class="oddsLabel">5.6% chance</div>
+            <div class="multiplierLabel"></div>
+            <div class="oddsLabel"></div>
           </div>
         </div>
 
@@ -58,8 +65,8 @@
             </div>
           </button>
           <div class="pairInfo">
-            <div class="multiplierLabel">x4.50</div>
-            <div class="oddsLabel">11.1% chance</div>
+            <div class="multiplierLabel"></div>
+            <div class="oddsLabel"></div>
           </div>
         </div>
 
@@ -70,8 +77,8 @@
             </div>
           </button>
           <div class="pairInfo">
-            <div class="multiplierLabel">x3.00</div>
-            <div class="oddsLabel">16.7% chance</div>
+            <div class="multiplierLabel"></div>
+            <div class="oddsLabel"></div>
           </div>
         </div>
 
@@ -82,8 +89,8 @@
             </div>
           </button>
           <div class="pairInfo">
-            <div class="multiplierLabel">x2.25</div>
-            <div class="oddsLabel">22.2% chance</div>
+            <div class="multiplierLabel"></div>
+            <div class="oddsLabel"></div>
           </div>
         </div>
 
@@ -94,8 +101,8 @@
             </div>
           </button>
           <div class="pairInfo">
-            <div class="multiplierLabel">x1.25</div>
-            <div class="oddsLabel">44.4% chance</div>
+            <div class="multiplierLabel"></div>
+            <div class="oddsLabel"></div>
           </div>
         </div>
       </div>

@@ -60,22 +60,13 @@ function resizeRenderer() {
     const width = Math.floor(rect.width);
     const height = Math.floor(rect.height);
 
-    // force visual size to parent
-    canvas.style.width = `${width}px`;
-    canvas.style.height = `${height}px`;
-    canvas.style.maxWidth = "100%";
-    canvas.style.maxHeight = "100%";
-
-    // then update Three.js internal resolution
+    // The canvas fills its parent through CSS (absolutely positioned), so it
+    // never feeds back into the parent's size. Only the drawing buffer follows.
     renderer.setPixelRatio(Math.min(window.devicePixelRatio, 2));
     renderer.setSize(width, height, false);
 
     camera.aspect = width / height;
     camera.updateProjectionMatrix();
-
-    console.log("Parent visual:", parent.getBoundingClientRect().height);
-    console.log("Canvas visual:", canvas.getBoundingClientRect().height);
-    console.log("Canvas internal:", canvas.height);
   });
 }
 
@@ -133,6 +124,9 @@ directionalLight.shadow.camera.right = 15;
 directionalLight.shadow.camera.top = 15;
 directionalLight.shadow.camera.bottom = -15;
 directionalLight.shadow.camera.far = 40;
+// Small offsets stop surfaces shadowing themselves (the dark streaks on the bucket)
+directionalLight.shadow.bias = -0.0005;
+directionalLight.shadow.normalBias = 0.02;
 scene.add(directionalLight);
 
 const pointLight = new THREE.PointLight(0xff9944, 0.8);

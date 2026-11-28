@@ -3,10 +3,10 @@ import { loader } from "../../helpers";
 
 export const createGround = (scene) => {
   const colorTexture = loader.load("textures/ground/ground.jpg");
-  const normalMap = loader.load("textures/ground/normal.png");
-  const roughnessMap = loader.load("textures/ground/rough.png");
-  const aoMap = loader.load("textures/ground/ao.png");
-  const displacementMap = loader.load("textures/ground/displacement.png");
+  const normalMap = loader.load("textures/ground/normal.jpg");
+  const roughnessMap = loader.load("textures/ground/rough.jpg");
+  const aoMap = loader.load("textures/ground/ao.jpg");
+  const displacementMap = loader.load("textures/ground/displacement.jpg");
 
   // IMPORTANT: repeat textures (ground should tile)
   [colorTexture, normalMap, roughnessMap, aoMap, displacementMap].forEach(

@@ -79,10 +79,9 @@ export const createCasinoBucket = ({
   }
 
   const colorTexture = loader.load("textures/wall/wall.jpg");
-  const normalMap = loader.load("textures/wall/normal.png");
-  const roughnessMap = loader.load("textures/wall/rough.png");
-  const aoMap = loader.load("textures/wall/ao.png");
-  const displacementMap = loader.load("textures/wall/displacement.png");
+  const normalMap = loader.load("textures/wall/normal.jpg");
+  const roughnessMap = loader.load("textures/wall/rough.jpg");
+  const aoMap = loader.load("textures/wall/ao.jpg");
 
   const outerRadius = radius + 0.4;
   const cylinderHeight = height + 4;
@@ -95,7 +94,7 @@ export const createCasinoBucket = ({
   const repeatX = circumference / textureWorldSize;
   const repeatY = cylinderHeight / textureWorldSize;
 
-  [colorTexture, normalMap, roughnessMap, aoMap, displacementMap].forEach(
+  [colorTexture, normalMap, roughnessMap, aoMap].forEach(
     (t) => {
       t.wrapS = THREE.RepeatWrapping;
       t.wrapT = THREE.RepeatWrapping;
@@ -117,10 +116,6 @@ export const createCasinoBucket = ({
 
     aoMap: aoMap,
     aoMapIntensity: 3,
-
-    displacementMap: displacementMap,
-    displacementScale: 0, // lower = more realistic
-    displacementBias: 0,
 
     metalness: 1,
     envMapIntensity: 0.9, // subtle reflections
